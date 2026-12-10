@@ -38,6 +38,19 @@ describe("useProjectCarousel", () => {
     expect(result.current.project.number).toBe("05");
   });
 
+  it("moves back to the previous project from a middle position", () => {
+    const { result } = renderHook(() => useProjectCarousel());
+
+    act(() => {
+      result.current.changeProject("next");
+    });
+    act(() => {
+      result.current.changeProject("previous");
+    });
+
+    expect(result.current.activeProject).toBe(0);
+  });
+
   it("jumps to a project selected from the work grid", () => {
     const { result } = renderHook(() => useProjectCarousel());
 

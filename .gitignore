@@ -26,5 +26,10 @@ package-lock.json
 coverage
 resource
 
+# Variables de entorno (el ejemplo va en env.example)
+.env
+.env.*
+!.env.example
+
 # Ops lifecycle (regenerable por la skill ops-lifecycle)
 .ops/

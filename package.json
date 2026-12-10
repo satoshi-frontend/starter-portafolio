@@ -1,5 +1,5 @@
 {
-  "name": "starter-scaffolding-react-web",
+  "name": "starter-portafolio",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -18,7 +18,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "ui:install:local": "npm install ./resource/satoshi-rc-ui-1.1.1.tgz",
+    "ui:install:local": "npm install ./resource/satoshi-rc-ui-1.1.1.tgz && rmdir /s /q node_modules\\.vite 2>nul & exit /b 0",
     "ui:uninstall": "npm uninstall @satoshi/rc-ui",
     "ui:install:published": "npm install @satoshi/rc-ui@latest",
     "ui:link:dev": "npm link @satoshi/rc-ui",
@@ -64,10 +64,10 @@
     ]
   },
   "dependencies": {
+    "@satoshi/rc-ui": "file:../satoshi-rc-ui/resources/satoshi-rc-ui-1.1.1.tgz",
     "@tailwindcss/vite": "^4.2.1",
     "i18next": "^25.8.13",
     "react-i18next": "^16.5.4",
-    "@satoshi/rc-ui": "file:resource/satoshi-rc-ui-1.1.1.tgz",
     "tailwindcss": "^4.2.1"
   },
   "allowScripts": {

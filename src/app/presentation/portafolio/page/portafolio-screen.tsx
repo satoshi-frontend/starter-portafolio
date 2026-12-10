@@ -1,16 +1,13 @@
 ﻿import { CookieConsent, GuidedTour } from "@satoshi/rc-ui";
-import { useMemo, useState } from "react";
 
 import {
   COOKIE_CONSENT_STORAGE_KEY,
-  useProjectCarousel,
-  hasSavedCookiePreference,
+  usePortafolioScreen,
   AboutSection,
   ClientsSection,
   ContactSection,
   FaqSection,
   HeroSection,
-  PrivacySection,
   ProcessSection,
   ProjectsSection,
   ServicesSection,
@@ -24,46 +21,35 @@ import type { JSX } from "react";
 
 /**
  * @description Presenta el portafolio digital de Satoshi Software Solutions.
- * @param props Contiene la funcion de traduccion inyectada por el host.
+ * @param props Contiene la traduccion, el ID de medicion y los IDs de correo inyectados.
  * @returns La pantalla completa del portafolio.
  * @author Steveen Cues
- * @version 2.0.0
+ * @version 2.6.0
  */
 export function PortafolioScreen(props: PortafolioScreenProps): JSX.Element {
-  const { t } = props;
-  const [hasPrivacyChoice, setHasPrivacyChoice] = useState(
-    hasSavedCookiePreference,
-  );
-  const carousel = useProjectCarousel();
-  const tourSteps = useMemo(
-    () => [
-      {
-        targetId: "hero",
-        title: t("portfolio.tour.steps.intro.title"),
-        description: t("portfolio.tour.steps.intro.description"),
-      },
-      {
-        targetId: "work",
-        title: t("portfolio.tour.steps.work.title"),
-        description: t("portfolio.tour.steps.work.description"),
-      },
-      {
-        targetId: "services",
-        title: t("portfolio.tour.steps.services.title"),
-        description: t("portfolio.tour.steps.services.description"),
-      },
-      {
-        targetId: "process",
-        title: t("portfolio.tour.steps.process.title"),
-        description: t("portfolio.tour.steps.process.description"),
-      },
-      {
-        targetId: "contact",
-        title: t("portfolio.tour.steps.contact.title"),
-        description: t("portfolio.tour.steps.contact.description"),
-      },
-    ],
-    [t],
+  const {
+    t,
+    measurementId = "",
+    emailjsPublicKey = "",
+    emailjsServiceId = "",
+    emailjsTemplateId = "",
+  } = props;
+  const {
+    hasPrivacyChoice,
+    activeSection,
+    carousel,
+    tourSteps,
+    onPreferenceSaved,
+    onContactSubmit,
+    onHeroCta,
+    onProjectSelect,
+    onFaqOpen,
+  } = usePortafolioScreen(
+    measurementId,
+    emailjsServiceId,
+    emailjsTemplateId,
+    emailjsPublicKey,
+    t,
   );
 
   return (
@@ -71,24 +57,30 @@ export function PortafolioScreen(props: PortafolioScreenProps): JSX.Element {
       className="min-h-screen scroll-pt-28 bg-base-100 text-base-content md:scroll-pt-36"
       id="top"
     >
-      <SiteHeader t={t} />
+      <SiteHeader activeSection={activeSection} t={t} />
       <main>
         <HeroSection
           onChange={carousel.changeProject}
+          onCtaClick={onHeroCta}
           onInteract={carousel.setIsInteracting}
           project={carousel.project}
           t={t}
         />
         <ClientsSection t={t} />
-        <ProjectsSection onSelect={carousel.setActiveProject} t={t} />
+        <ProjectsSection onSelect={onProjectSelect} t={t} />
         <ValueSection t={t} />
         <ServicesSection t={t} />
         <ProcessSection t={t} />
-        <FaqSection t={t} />
+        <FaqSection t={t} onOpen={onFaqOpen} />
         <AboutSection t={t} />
-        <ContactSection t={t} />
+        <ContactSection
+          emailjsPublicKey={emailjsPublicKey}
+          emailjsServiceId={emailjsServiceId}
+          emailjsTemplateId={emailjsTemplateId}
+          onSubmitTracked={onContactSubmit}
+          t={t}
+        />
       </main>
-      <PrivacySection t={t} />
       <SiteFooter t={t} />
       <GuidedTour
         enabled={hasPrivacyChoice}
@@ -103,7 +95,7 @@ export function PortafolioScreen(props: PortafolioScreenProps): JSX.Element {
         }}
       />
       <CookieConsent
-        onPreferenceSaved={() => setHasPrivacyChoice(true)}
+        onPreferenceSaved={onPreferenceSaved}
         storageKey={COOKIE_CONSENT_STORAGE_KEY}
         translations={{
           title: t("portfolio.privacy.consent.title"),

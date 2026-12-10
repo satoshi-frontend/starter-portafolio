@@ -1,0 +1,1 @@
+export * from "./emailjs.adapter";

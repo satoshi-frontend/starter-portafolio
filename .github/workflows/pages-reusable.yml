@@ -99,13 +99,15 @@ jobs:
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            pkg.dependencies['satoshi-rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
+            pkg.dependencies['@satoshi/rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           "
           echo "scaffold usa satoshi-rc-ui@${LIB_VERSION} (file:resource/satoshi-rc-ui-${LIB_VERSION}.tgz)"
 
       - name: Install dependencies (primary)
-        run: npm install
+        run: |
+          rm -f package-lock.json
+          npm install --no-package-lock
 
       - name: Build app (primary, base ${{ inputs.primary_base }})
         run: npm run build -- --base=${{ inputs.primary_base }}
@@ -165,13 +167,15 @@ jobs:
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            pkg.dependencies['satoshi-rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
+            pkg.dependencies['@satoshi/rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           "
           echo "scaffold usa satoshi-rc-ui@${LIB_VERSION}"
 
       - name: Install dependencies (secondary)
-        run: npm install
+        run: |
+          rm -f package-lock.json
+          npm install --no-package-lock
 
       - name: Build app (secondary, base ${{ inputs.secondary_base }})
         run: npm run build -- --base=${{ inputs.secondary_base }}

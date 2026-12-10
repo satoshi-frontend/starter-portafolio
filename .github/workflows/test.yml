@@ -60,14 +60,16 @@ jobs:
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            pkg.dependencies['satoshi-rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
+            pkg.dependencies['@satoshi/rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\\n');
           "
           echo "scaffold usa satoshi-rc-ui@${LIB_VERSION} (file:resource/satoshi-rc-ui-${LIB_VERSION}.tgz)"
           ls -la resource/
 
       - name: Install dependencies
-        run: npm install && npm install ./resource/satoshi-rc-ui-*.tgz
+        run: |
+          rm -f package-lock.json
+          npm install --no-package-lock
 
       - name: Run TypeScript type-check
         run: npm run type-check

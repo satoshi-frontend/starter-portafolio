@@ -1,4 +1,9 @@
-﻿import { Card, Container, SectionHeading } from "@satoshi/rc-ui";
+import {
+  ActionLink,
+  Container,
+  FeatureCard,
+  SectionHeading,
+} from "@satoshi/rc-ui";
 
 import { SERVICES, type SectionProps } from "@portafolio";
 
@@ -9,7 +14,7 @@ import type { JSX } from "react";
  * @param props Contiene la funcion de traduccion.
  * @returns La seccion de servicios del portafolio.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 2.0.0
  */
 export function ServicesSection(props: SectionProps): JSX.Element {
   const { t } = props;
@@ -17,11 +22,19 @@ export function ServicesSection(props: SectionProps): JSX.Element {
   return (
     <section
       aria-labelledby="services-title"
-      className="bg-base-200"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[color:var(--color-base-200)]"
       id="services"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-1/4 -z-10 h-80 w-80 rounded-full bg-[color:color-mix(in_oklab,var(--color-primary)_10%,transparent)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-0 -z-10 h-72 w-72 rounded-full bg-[color:color-mix(in_oklab,var(--color-primary)_8%,transparent)] blur-3xl"
+      />
       <Container
-        className="space-y-8"
+        className="scroll-mt-24 space-y-8"
         direction="column"
         maxWidth="xl"
         padding="md"
@@ -35,35 +48,28 @@ export function ServicesSection(props: SectionProps): JSX.Element {
           subtitle={t("portfolio.services.intro")}
           title={t("portfolio.services.title")}
         />
-        <div className="grid min-w-0 gap-4 md:grid-cols-3">
-          {SERVICES.map((service) => (
-            <Card
-              className="card min-w-0 bg-base-100 shadow-sm"
-              key={service.number}
-              variant="base"
-            >
-              <div className="card-body min-w-0">
-                <div className="flex items-center justify-between">
-                  <span className="badge badge-outline">{service.number}</span>
-                  <span aria-hidden="true" className="text-2xl text-primary">
-                    {service.icon}
-                  </span>
-                </div>
-                <h3 className="card-title mt-5 break-words">
-                  {t(service.title)}
-                </h3>
-                <p className="break-words text-base-content/70">
-                  {t(service.title.replace(".title", ".description"))}
-                </p>
-                <a
-                  className="link link-primary mt-3 self-start"
+        <div className="grid min-w-0 w-full gap-4 md:grid-cols-3">
+          {SERVICES.map((service) => {
+            const Icon = service.icon;
+
+            return (
+              <FeatureCard
+                description={t(service.description)}
+                icon={<Icon aria-hidden="true" size={22} />}
+                key={service.number}
+                number={service.number}
+                title={t(service.title)}
+              >
+                <ActionLink
+                  className="mt-4 text-sm"
                   href="#contact"
+                  variant="inline"
                 >
-                  {t("portfolio.services.discover")} â†—
-                </a>
-              </div>
-            </Card>
-          ))}
+                  {t("portfolio.services.discover")}
+                </ActionLink>
+              </FeatureCard>
+            );
+          })}
         </div>
       </Container>
     </section>

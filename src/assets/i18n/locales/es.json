@@ -247,8 +247,32 @@
       "whatsapp": "WhatsApp"
     },
     "clients": {
+      "items": {
+        "ai": {
+          "description": "Automatiza procesos y añade inteligencia a tus operaciones.",
+          "title": "Inteligencia artificial"
+        },
+        "cloud": {
+          "description": "Infraestructura segura y escalable en la nube.",
+          "title": "Cloud y DevOps"
+        },
+        "data": {
+          "description": "Convierte tus datos en decisiones de negocio.",
+          "title": "Datos y analítica"
+        },
+        "mobile": {
+          "description": "Apps nativas e híbridas que acompañan a tus clientes.",
+          "title": "Apps móviles"
+        },
+        "web": {
+          "description": "Plataformas y portales rápidos, seguros y a medida.",
+          "title": "Plataformas web"
+        }
+      },
       "label": "Tecnologías y plataformas",
-      "title": "Tecnología para cada reto"
+      "title": "Tecnología para cada reto",
+      "cta": "Conversemos sobre tu reto",
+      "description": "Dominamos un ecosistema amplio de herramientas para elegir la combinación correcta para cada proyecto."
     },
     "work": {
       "kicker": "Una selección de nuestro trabajo",
@@ -394,10 +418,21 @@
         "name": "Nombre",
         "email": "Correo electrónico",
         "message": "Cuéntanos sobre tu proyecto",
-        "subject": "Consulta desde el portafolio de Satoshi",
         "sendNote": "El mensaje no se envía automáticamente; se prepara en tu aplicación de correo.",
-        "submit": "Preparar mensaje",
-        "draftOpened": "Borrador preparado. Completa el destinatario y envía el mensaje desde tu correo."
+        "formTitle": "¿Tienes un proyecto en mente?",
+        "formSubtitle": "Hablemos sobre cómo puedo ayudarte a alcanzar tus objetivos tecnológicos.",
+        "namePlaceholder": "Tu nombre completo",
+        "emailPlaceholder": "tu@correo.com",
+        "messagePlaceholder": "Describe tu reto, objetivos y plazos…",
+        "nameRequired": "El nombre es obligatorio.",
+        "nameTooShort": "El nombre debe tener al menos 2 caracteres.",
+        "emailRequired": "El correo es obligatorio.",
+        "emailInvalid": "Ingresa un correo válido.",
+        "messageRequired": "El mensaje es obligatorio.",
+        "messageTooShort": "Cuéntanos un poco más (mínimo 10 caracteres).",
+        "submit": "Enviar mensaje",
+        "sendSuccess": "Mensaje enviado correctamente. Te responderemos pronto.",
+        "sendError": "Fallo el envío. Inténtalo de nuevo o escríbenos a nuestro correo."
       }
     },
     "tour": {
@@ -424,6 +459,10 @@
           "title": "Nuestro proceso",
           "description": "Así colaboramos desde la primera conversación hasta la evolución del producto."
         },
+        "faq": {
+          "title": "Preguntas frecuentes",
+          "description": "Resolvemos las dudas más comunes antes de que nos escribas."
+        },
         "contact": {
           "title": "Hablemos de tu reto",
           "description": "Cuéntanos qué necesitas y prepara un mensaje para iniciar la conversación."
@@ -447,8 +486,7 @@
       }
     },
     "footer": {
-      "rights": "Todos los derechos reservados.",
-      "backToTop": "Volver arriba"
+      "rights": "Todos los derechos reservados."
     }
   },
   "footer": {

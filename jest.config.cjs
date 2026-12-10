@@ -22,8 +22,11 @@ module.exports = {
     '^@presentation/(.*)$': '<rootDir>/src/app/presentation/$1',
     '^@assets/(.*)$': '<rootDir>/src/assets/$1',
     '^@i18n/(.*)$': '<rootDir>/src/assets/i18n/$1',
+    '^@domain$': '<rootDir>/src/app/domain/index.ts',
     '^@domain/(.*)$': '<rootDir>/src/app/domain/$1',
+    '^@application$': '<rootDir>/src/app/application/index.ts',
     '^@application/(.*)$': '<rootDir>/src/app/application/$1',
+    '^@infrastructure$': '<rootDir>/src/app/infrastructure/index.ts',
     '^@infrastructure/(.*)$': '<rootDir>/src/app/infrastructure/$1',
     '^@shared/(.*)$': '<rootDir>/src/app/presentation/shared/$1',
     '^@/(.*)$': '<rootDir>/src/$1'
@@ -31,5 +34,7 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   collectCoverage: true,
   coverageDirectory: 'coverage',
-  coverageReporters: ['text', 'lcov']
+  coverageReporters: ['text', 'lcov'],
+  // El scaffolding de pruebas (mocks y helpers) no es codigo de producto.
+  coveragePathIgnorePatterns: ['/node_modules/', '<rootDir>/src/test/']
 };

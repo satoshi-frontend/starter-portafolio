@@ -78,6 +78,8 @@ const dynamicKeyRules = [
   ["PROCESS_STEPS", ["title", "description"]],
   ["VALUE_POINTS", ["title", "description"]],
   ["FAQ_ITEMS", ["question", "answer"]],
+  ["HEADER_NAV_ITEMS", [""]],
+  ["TOUR_STEP_KEYS", ["title", "description"]],
 ];
 
 const presentationSources = collectSourceFiles(presentationDir).map(

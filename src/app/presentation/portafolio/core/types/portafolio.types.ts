@@ -1,3 +1,4 @@
+import type { ContactMessage, ContactSendResult } from "@domain";
 import type { Project } from "@portafolio";
 import type { FormEvent } from "react";
 
@@ -31,12 +32,13 @@ export interface HeroWordProps {
 /**
  * @description Propiedades de la seccion hero con el carrusel de proyectos.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 1.1.0
  */
 export interface HeroSectionProps extends SectionProps {
   readonly project: Project;
   readonly onChange: (direction: CarouselDirection) => void;
   readonly onInteract: (value: boolean) => void;
+  readonly onCtaClick?: () => void;
 }
 
 /**
@@ -51,10 +53,14 @@ export interface ProjectsSectionProps extends SectionProps {
 /**
  * @description Propiedades de la pantalla principal del portafolio.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 2.4.0
  */
 export interface PortafolioScreenProps {
   readonly t: Translate;
+  readonly measurementId?: string;
+  readonly emailjsPublicKey?: string;
+  readonly emailjsServiceId?: string;
+  readonly emailjsTemplateId?: string;
 }
 
 /**
@@ -87,14 +93,49 @@ export interface ContactFormValues {
 }
 
 /**
+ * @description Estado de campos tocados del formulario de contacto.
+ * @author Steveen Cues
+ * @version 2.1.0
+ */
+export interface ContactFormTouched {
+  readonly email: boolean;
+  readonly message: boolean;
+  readonly name: boolean;
+}
+
+/**
+ * @description Propiedades de la seccion de contacto con envio y tracking opcionales.
+ * @author Steveen Cues
+ * @version 2.4.0
+ */
+export interface ContactSectionProps extends SectionProps {
+  readonly emailjsPublicKey?: string;
+  readonly emailjsServiceId?: string;
+  readonly emailjsTemplateId?: string;
+  readonly onSubmitTracked?: (
+    message: ContactMessage,
+  ) => Promise<ContactSendResult>;
+}
+
+/**
+ * @description Estados del aviso de envio del formulario de contacto.
+ * @author Steveen Cues
+ * @version 2.4.0
+ */
+export type ContactSendStatus = "idle" | "sending" | "success" | "error";
+
+/**
  * @description Resultado del hook del formulario de contacto.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 2.4.0
  */
 export interface ContactFormResult {
   readonly values: ContactFormValues;
-  readonly draftOpened: boolean;
+  readonly errors: ContactFormValues;
+  readonly touched: ContactFormTouched;
+  readonly sendStatus: ContactSendStatus;
   readonly updateField: (field: keyof ContactFormValues, value: string) => void;
+  readonly blurField: (field: keyof ContactFormValues) => void;
   readonly submit: (event: FormEvent<HTMLFormElement>) => void;
 }
 
@@ -111,3 +152,37 @@ export interface ProjectCarouselResult {
   readonly isInteracting: boolean;
   readonly setIsInteracting: (value: boolean) => void;
 }
+
+/**
+ * @description Propiedades de la seccion de preguntas frecuentes con apertura rastreada.
+ * @author Steveen Cues
+ * @version 2.1.0
+ */
+export interface FaqSectionProps extends SectionProps {
+  readonly onOpen?: (questionKey: string) => void;
+}
+
+/**
+ * @description Propiedades del header del sitio con la seccion activa.
+ * @author Steveen Cues
+ * @version 2.3.0
+ */
+export interface SiteHeaderProps extends SectionProps {
+  readonly activeSection: SectionId | null;
+}
+
+/**
+ * @description Propiedades de la seccion de clientes con el ancho de tarjetas.
+ * @author Steveen Cues
+ * @version 2.1.0
+ */
+export interface ClientsSectionProps extends SectionProps {
+  readonly wideCardCount?: number;
+}
+
+/**
+ * @description Identificadores de las secciones enlazadas desde el header.
+ * @author Steveen Cues
+ * @version 1.0.0
+ */
+export type SectionId = "work" | "services" | "faq" | "about" | "contact";

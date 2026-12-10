@@ -247,8 +247,32 @@
       "whatsapp": "WhatsApp"
     },
     "clients": {
+      "items": {
+        "ai": {
+          "description": "Automate processes and add intelligence to your operations.",
+          "title": "Artificial intelligence"
+        },
+        "cloud": {
+          "description": "Secure, scalable infrastructure in the cloud.",
+          "title": "Cloud and DevOps"
+        },
+        "data": {
+          "description": "Turn your data into business decisions.",
+          "title": "Data and analytics"
+        },
+        "mobile": {
+          "description": "Native and hybrid apps that stay close to your customers.",
+          "title": "Mobile apps"
+        },
+        "web": {
+          "description": "Fast, secure, custom platforms and portals.",
+          "title": "Web platforms"
+        }
+      },
       "label": "Technologies and platforms",
-      "title": "Technology for every challenge"
+      "title": "Technology for every challenge",
+      "cta": "Let's talk about your challenge",
+      "description": "We master a broad ecosystem of tools to pick the right combination for every project."
     },
     "work": {
       "kicker": "A selection of our work",
@@ -394,10 +418,21 @@
         "name": "Name",
         "email": "Email address",
         "message": "Tell us about your project",
-        "subject": "Inquiry from the Satoshi portfolio",
         "sendNote": "Your message is not sent automatically; it is prepared in your email app.",
-        "submit": "Prepare message",
-        "draftOpened": "Draft prepared. Add a recipient and send the message from your email app."
+        "formTitle": "Do you have a project in mind?",
+        "formSubtitle": "Let's talk about how I can help you reach your technology goals.",
+        "namePlaceholder": "Your full name",
+        "emailPlaceholder": "you@email.com",
+        "messagePlaceholder": "Describe your challenge, goals and timeline…",
+        "nameRequired": "Name is required.",
+        "nameTooShort": "Name must be at least 2 characters.",
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "messageRequired": "Message is required.",
+        "messageTooShort": "Tell us a bit more (minimum 10 characters).",
+        "submit": "Send message",
+        "sendSuccess": "Message sent successfully. We will get back to you soon.",
+        "sendError": "Sending failed. Try again or write to us by email."
       }
     },
     "tour": {
@@ -424,6 +459,10 @@
           "title": "Our process",
           "description": "See how we work together from the first conversation through product evolution."
         },
+        "faq": {
+          "title": "Frequently asked questions",
+          "description": "We answer the most common questions before you reach out."
+        },
         "contact": {
           "title": "Let's discuss your challenge",
           "description": "Tell us what you need and prepare a message to start the conversation."
@@ -447,8 +486,7 @@
       }
     },
     "footer": {
-      "rights": "All rights reserved.",
-      "backToTop": "Back to top"
+      "rights": "All rights reserved."
     }
   },
   "footer": {

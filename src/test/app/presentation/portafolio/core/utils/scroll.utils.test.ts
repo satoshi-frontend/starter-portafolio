@@ -57,4 +57,34 @@ describe("scrollToSection", () => {
     header.remove();
     scrollSpy.mockRestore();
   });
+
+  it("clamps the scroll target to the top of the page", () => {
+    const scrollSpy = jest
+      .spyOn(window, "scrollTo")
+      .mockImplementation(() => undefined);
+    const section = document.createElement("section");
+    section.id = "work";
+    document.body.append(section);
+
+    jest.spyOn(section, "getBoundingClientRect").mockReturnValue({
+      bottom: 0,
+      height: 100,
+      left: 0,
+      right: 0,
+      top: -500,
+      width: 100,
+      x: 0,
+      y: -500,
+      toJSON: () => ({}),
+    } as DOMRect);
+
+    scrollToSection("work");
+
+    expect(scrollSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ behavior: "smooth", top: 0 }),
+    );
+
+    section.remove();
+    scrollSpy.mockRestore();
+  });
 });

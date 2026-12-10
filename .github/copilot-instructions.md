@@ -1,6 +1,6 @@
 # Project Guidelines — starter-scaffolding-react-web
 
-Scaffold de React + TypeScript + Vite 7 como vitrina de la librería `satoshi-rc-ui` (instalada localmente desde `resource/satoshi-rc-ui-1.1.1.tgz`).
+Scaffold de React + TypeScript + Vite 7 como vitrina de la librería `satoshi-rc-ui` (instalada localmente desde `resource/satoshi-rc-ui-1.1.1.tgz`). El agente **NUNCA** ejecuta comandos que modifiquen el historial o el remoto.
 
 ## ⛔ Reglas estrictas de Git (NO NEGOCIABLES)
 
@@ -12,9 +12,7 @@ El agente **NUNCA** debe ejecutar comandos que modifiquen el historial o el remo
 - `gh pr create`, `gh pr merge`, `gh release create`
 - Cualquier comando que modifique `origin` o el estado de otros branches
 
-**Sí está permitido:** `git status`, `git diff`, `git log`, `git show`, `git branch` (lectura), `git add` y `git stash` solo si el usuario lo pide explícitamente.
-
-**Al terminar cambios:** deja el working tree listo, muéstrale al usuario el `git status`/`git diff` y SUGIERE el comando de commit/push para que él lo ejecute. Nunca lo ejecutes por tu cuenta, ni siquiera si parece obvio que "toca commitear".
+**Sí está permitido:** `git status`, `git diff`, `git log`, `git show`, `git branch` (lectura), `git add` y `git stash` solo si el usuario lo pide explícitamente. **Al terminar cambios:** deja el working tree listo, muéstrale al usuario el `git status`/`git diff` y SUGIERE el comando de commit/push para que él lo ejecute. Nunca lo ejecutes por tu cuenta, ni siquiera si parece obvio que "toca commitear".
 
 ## Code Style
 
@@ -24,14 +22,15 @@ El agente **NUNCA** debe ejecutar comandos que modifiquen el historial o el remo
 - **La documentación JSDoc no debe contener caracteres especiales**: solo letras (incluidos acentos españoles), números, espacios y puntuación básica (`. , ; : ( ) -`). Prohibidos emojis, flechas, símbolos decorativos y caracteres unicode de adorno en las descripciones (regla `jsdoc/match-description`, error de ESLint).
 - Formato con Prettier y ESLint flat config (`eslint.config.js`); runner: `npm run lint` (fix) / `npm run lint:check`.
 - **Todo lo que se cree debe ser responsive con Tailwind**: usa las variantes de breakpoint de Tailwind 4 (`sm:`, `md:`, `lg:`, `xl:`) y clases utilitarias (flex, grid, max-w, etc.) en cada componente o vista nueva. La UI debe verse correcta en móvil, tablet y desktop.
-- **Imports con alias de barril, uno solo por archivo**: cada módulo tiene un alias único `@<modulo>` (ej. `@portafolio` → el `index.ts` del módulo), registrado en `tsconfig.json`, `vite.config.ts` y `jest.config.cjs` al crear el módulo. Los consumidores importan exports nombrados del alias desnudo; prohibido sub-rutas (`@portafolio/core/...`) y prohibido duplicar el import: valores y tipos se fusionan en UN import con `type` en línea (`import { A, type B } from "@portafolio"`). Los barriles del módulo deben re-exportar todo lo público. Código compartido: `@assets/...`, `@i18n/...`, `@/test/...`. Solo los barriles usan rutas hermanas (`./X`).
+- **Imports con alias de barril, uno solo por archivo**: cada módulo tiene un alias único `@<modulo>` (ej. `@portafolio` → el `index.ts` del módulo), registrado en `tsconfig.json`, `vite.config.js` y `jest.config.cjs` al crear el módulo. Los consumidores importan exports nombrados del alias desnudo; prohibido sub-rutas (`@portafolio/core/...`) y prohibido duplicar el import: valores y tipos se fusionan en UN import con `type` en línea (`import { A, type B } from "@portafolio"`). Nunca dos imports del mismo módulo (`@domain` dos veces, `@application` dos veces, etc.). Los barriles del módulo deben re-exportar todo lo público. Código compartido: `@assets/...`, `@i18n/...`, `@/test/...`. Solo los barriles usan rutas hermanas (`./X`).
 
 ## Architecture
 
 Estructura en `src/` con alias definidos en `tsconfig.json` y `vite.config.ts`. **Todo cambio debe respetar esta estructura**: la UI en presentation, la lógica de negocio en sus capas, los textos en i18n y los estilos con Tailwind (responsive obligatorio: `sm:`, `md:`, `lg:`, `xl:`).
 
-- `@presentation` → `src/app/presentation/`: componentes React (`App.tsx`).
-- `@domain`, `@application`, `@infrastructure` → capas reservadas en `src/app/` (crear allí la lógica de negocio, no en presentation).
+- `@presentation` → `src/app/presentation/`: componentes React (`App.tsx`). Cada archivo `.tsx`/`.ts` de presentacion lleva SOLO su export principal: la pantalla en `page/` es solo la funcion del componente (handlers, efectos y datos van al hook `use<Module>Screen` en `core/hooks` y a `core/data`); los componentes de `ui/` son solo la funcion del componente (interfaces, constantes, catalogos y helpers van a `core/types`, `core/constants`, `core/data` y `core/utils`); los hooks llevan solo la funcion del hook (sus tipos van a `core/types`). Nunca declarar interfaces, types, constantes ni funciones sueltas dentro de componentes, hooks, pantallas o paginas: se mueven a la carpeta `core/` que corresponda y se importan por el barril con `type` en linea.
+- **Capas obligatorias al crear APIs externas** (ej. Google Analytics): sigue la skill `api-clean-architecture`. Cada `.ts` lleva SOLO su export principal: interfaces/contratos y constantes en `@domain` (se importan), funciones utilitarias en `application/common/utils`; nunca interfaces, constantes ni funciones sueltas dentro de adapter, interactor, repository o usecase. `@domain` → `models/`, `interfaces/`, `constants/`; `@application` → `adapter/contracts/`, `repository/contracts|implementations/`, `usecase/`, `mappers/`, `interactor/contracts|implementations/`, `common/hooks/`, `common/utils/`; `@infrastructure` → `adapter/implementations/<api>/` (adaptador concreto). Direccion `infrastructure -> application -> domain`; presentation consume el interactor via `application/common/hooks` con el ID inyectado desde `main.tsx` (nunca `import.meta.env` en las capas: rompe ts-jest).
+- **Variables de entorno de APIs**: toda configuracion de una API externa vive en una variable `VITE_*` declarada en `env.example` (versionado, con placeholder) y en `.env` (gitignored); `main.tsx` la lee una vez y la inyecta como props, las capas nunca leen `import.meta.env`, y un valor vacio deja la integracion inactiva sin romper la app.
 - `@assets` → `src/assets/`: i18n y estilos.
 - `@i18n` → `src/assets/i18n/`: catálogos en `locales/{es,en,fr}.json` + `translations.ts` (`TranslationCatalog` de la librería). Toda cadena visible pasa por `t()` de `useLanguage()`; si agregas texto nuevo, añádelo a los 3 idiomas.
 - `@assets/styles/theme/`: temas como `CustomThemeDefinition` (`{ name, manifest, daisyUI }`) de `satoshi-rc-ui`. NO uses `colors` — la versión 1.0.0 no lo soporta. Registra todo tema nuevo en `CUSTOM_THEMES` (theme.ts) y exporta desde `index.ts`. `ThemeName` admite `"light" | "dark" | "magenta" | "semi-dark" | (string & {})`.
@@ -66,7 +65,8 @@ npm run ui:install:local   # reinstalar la librería desde el tgz de resource/
 - Commits: Conventional Commits (validado por commitlint + husky `commit-msg`; PR titles también validados). **El agente no ejecuta commit ni push** — ver la regla ⛔ arriba. Pre-commit: Prettier + lint-staged.
 - CI en `.github/workflows/`: workflow por concern (lint, test, build, commitlint, security, deploy, pr-lint, auto-pr, version-bump) en push/PR a `main`/`develop`. Deploy a GitHub Pages desde `main` y `develop`.
 - `coverage/` es artefacto generado; no editarlo a mano.
-- La librería `satoshi-rc-ui` vive en `Satoshi-librerias/satoshi-rc-ui` (rama `develop`). En CI se compila desde el checkout de la rama destino (`${{ github.base_ref || github.ref_name }}`) y la versión del scaffold se alinea con la versión real de la librería. El `resource/*.tgz` es solo para desarrollo local.
+- **Dependencias**: instala con `npm install`, nunca con `npm ci` (el repo no versiona `package-lock.json`, gitignored; `npm ci` falla sin lockfile). Nunca commites ni regeneres `package-lock.json`.
+- La librería `satoshi-rc-ui` vive en `Satoshi-librerias/satoshi-rc-ui` (rama `develop`). En CI se compila desde el checkout de la rama destino y la versión del scaffold se alinea con la versión real de la librería. El `resource/*.tgz` es solo para desarrollo local.
 
 ## Skills y gobierno (directorio `.github`)
 
@@ -74,6 +74,7 @@ npm run ui:install:local   # reinstalar la librería desde el tgz de resource/
 - `ops-lifecycle`: SIEMPRE que toques `.ops/`, `PROGRESS.md`, handoff, REQ, BL, IMPL, QT, DEC, RSK, BUG, VULN, RUN, MIG, REL, releases, planes o specs.
 - `new-feature` y `new-theme`: plantillas en `.github/skills/ops-lifecycle/reference/template/`; instalarlas copiándolas a `.github/skills/new-feature/` y `.github/skills/new-theme/` al adoptarlas. Usar la plantilla que corresponda antes de inventar estructura.
 - `module-structure`: SIEMPRE al crear o refactorizar un módulo de features en `src/app/presentation/` o escribir/mover pruebas.
+- `api-clean-architecture`: SIEMPRE al crear o refactorizar una integración con una API externa en las capas `@domain`, `@application` o `@infrastructure` (adaptadores, repositorios, mappers, use cases, interactors).
 - **Tools del proyecto**: `npm run validate:kit` tras editar skills/plantillas/docs de `.github` (enlaces, frontmatter y tokens); `npm run lint:check`, `npm run type-check` y `npm test` para validar cambios de código.
 - **Workflows de PR**: al modificar flujos de PR, alineate con lo que ya existe (auto-pr actualiza titulo/descripcion/checklist; pr-labels aplica etiquetas; pr-lint valida titulo). No dupliques validaciones de otros workflows.
 - Guía completa del directorio: `.github/README.md`.

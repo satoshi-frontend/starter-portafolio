@@ -6,6 +6,26 @@ import { translations, appThemes } from "@assets";
 import "@assets/i18n";
 import { App } from "@presentation";
 
+const GA_MEASUREMENT_ID: string =
+  typeof import.meta.env.VITE_GA_MEASUREMENT_ID === "string"
+    ? import.meta.env.VITE_GA_MEASUREMENT_ID
+    : "";
+
+const EMAILJS_SERVICE_ID: string =
+  typeof import.meta.env.VITE_EMAILJS_SERVICE_ID === "string"
+    ? import.meta.env.VITE_EMAILJS_SERVICE_ID
+    : "";
+
+const EMAILJS_TEMPLATE_ID: string =
+  typeof import.meta.env.VITE_EMAILJS_TEMPLATE_ID === "string"
+    ? import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    : "";
+
+const EMAILJS_PUBLIC_KEY: string =
+  typeof import.meta.env.VITE_EMAILJS_PUBLIC_KEY === "string"
+    ? import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    : "";
+
 import "./style.css";
 import "@satoshi/rc-ui/style.css";
 
@@ -26,7 +46,12 @@ ReactDOM.createRoot(container).render(
       languageEncryptionKey="your-language-encryption-key"
     >
       <ThemeProvider themes={appThemes} initialTheme={INITIAL_THEME}>
-        <App />
+        <App
+          emailjsPublicKey={EMAILJS_PUBLIC_KEY}
+          emailjsServiceId={EMAILJS_SERVICE_ID}
+          emailjsTemplateId={EMAILJS_TEMPLATE_ID}
+          measurementId={GA_MEASUREMENT_ID}
+        />
       </ThemeProvider>
     </TranslateProvider>
   </React.StrictMode>,

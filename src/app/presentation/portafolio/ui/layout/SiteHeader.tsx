@@ -1,34 +1,44 @@
 ﻿import { Header, HeaderSpacer } from "@satoshi/rc-ui";
 
-import type { SectionProps } from "@portafolio";
+import {
+  HEADER_CONTACT_BUTTON_CLASSES,
+  HEADER_CONTACT_ICON_CLASSES,
+  HEADER_NAV_ITEMS,
+  HEADER_NAV_PILL_CLASSES,
+  useBrandAssets,
+  type SiteHeaderProps,
+} from "@portafolio";
+
 import type { JSX } from "react";
 
 /**
- * @description Presenta el header fijo con navegacion del portafolio.
- * @param props Contiene la funcion de traduccion.
+ * @description Presenta el header fijo del portafolio con contacto de acento.
+ * @param props Contiene la funcion de traduccion y la seccion activa.
  * @returns El header del sitio del portafolio.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 2.4.0
  */
-export function SiteHeader(props: SectionProps): JSX.Element {
-  const { t } = props;
+export function SiteHeader(props: SiteHeaderProps): JSX.Element {
+  const { t, activeSection } = props;
+  const brand = useBrandAssets();
 
   return (
     <>
       <Header
+        className={`${HEADER_NAV_PILL_CLASSES} [&_[role="option"]:hover]:bg-[color:color-mix(in_oklab,var(--color-primary)_14%,transparent)] [&_[role="option"]]:transition-colors`}
         logo={{
-          src: "/LightBackgroundLogo.png",
+          src: brand.logo,
+          mobileSrc: brand.isotype,
           alt: t("portfolio.brand"),
           href: "#top",
-          width: 150,
-          height: 84,
+          width: 128,
+          height: 68,
         }}
-        navigationItems={[
-          { label: t("portfolio.navigation.work"), href: "#work" },
-          { label: t("portfolio.navigation.services"), href: "#services" },
-          { label: t("portfolio.navigation.faq"), href: "#faq" },
-          { label: t("portfolio.navigation.about"), href: "#about" },
-        ]}
+        navigationItems={HEADER_NAV_ITEMS.map((item) => ({
+          label: t(item.labelKey),
+          href: `#${item.id}`,
+        }))}
+        activeHref={activeSection === null ? undefined : `#${activeSection}`}
         showThemeSelector
         showLanguageSelector
         logoPosition="left"
@@ -41,14 +51,15 @@ export function SiteHeader(props: SectionProps): JSX.Element {
           navigationLabel: "navigation.main",
         }}
         additionalActions={
-          <a className="btn btn-primary btn-sm" href="#contact">
-            {t("portfolio.navigation.contact")}{" "}
-            <span aria-hidden="true">â†—</span>
+          <a className={HEADER_CONTACT_BUTTON_CLASSES} href="#contact">
+            {t("portfolio.navigation.contact")}
+            <span aria-hidden="true" className={HEADER_CONTACT_ICON_CLASSES}>
+              ↗
+            </span>
           </a>
         }
       />
       <HeaderSpacer compact position="fixed" />
-      <div aria-hidden="true" className="h-8 md:h-10" />
     </>
   );
 }

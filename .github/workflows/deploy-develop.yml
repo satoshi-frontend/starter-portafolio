@@ -16,8 +16,8 @@ jobs:
     with:
       primary_ref: develop
       secondary_ref: main
-      primary_base: /starter-scaffolding-react-web/preview/
-      secondary_base: /starter-scaffolding-react-web/
+      primary_base: /portafolio/preview/
+      secondary_base: /portafolio/
       primary_slot: preview
       secondary_slot: .
       banner: develop

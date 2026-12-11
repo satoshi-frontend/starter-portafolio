@@ -1,4 +1,4 @@
-# Project Guidelines — starter-scaffolding-react-web
+# Project Guidelines — portafolio
 
 Scaffold de React + TypeScript + Vite 7 como vitrina de la librería `satoshi-rc-ui` (instalada localmente desde `resource/satoshi-rc-ui-1.1.1.tgz`). El agente **NUNCA** ejecuta comandos que modifiquen el historial o el remoto.
 
@@ -75,6 +75,5 @@ npm run ui:install:local   # reinstalar la librería desde el tgz de resource/
 - `new-feature` y `new-theme`: plantillas en `.github/skills/ops-lifecycle/reference/template/`; instalarlas copiándolas a `.github/skills/new-feature/` y `.github/skills/new-theme/` al adoptarlas. Usar la plantilla que corresponda antes de inventar estructura.
 - `module-structure`: SIEMPRE al crear o refactorizar un módulo de features en `src/app/presentation/` o escribir/mover pruebas.
 - `api-clean-architecture`: SIEMPRE al crear o refactorizar una integración con una API externa en las capas `@domain`, `@application` o `@infrastructure` (adaptadores, repositorios, mappers, use cases, interactors).
-- **Tools del proyecto**: `npm run validate:kit` tras editar skills/plantillas/docs de `.github` (enlaces, frontmatter y tokens); `npm run lint:check`, `npm run type-check` y `npm test` para validar cambios de código.
-- **Workflows de PR**: al modificar flujos de PR, alineate con lo que ya existe (auto-pr actualiza titulo/descripcion/checklist; pr-labels aplica etiquetas; pr-lint valida titulo). No dupliques validaciones de otros workflows.
+- **Tools del proyecto**: valida `.github` con `npm run validate:kit`, código con `npm run lint:check`, `npm run type-check` y `npm test`. **Workflows de PR**: al modificar flujos, conserva auto-pr, pr-labels y pr-lint sin duplicar validaciones.
 - Guía completa del directorio: `.github/README.md`.

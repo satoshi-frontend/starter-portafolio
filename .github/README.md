@@ -4,12 +4,12 @@ Este directorio centraliza la configuracion del repositorio: automatizacion (CI/
 
 ## Requisitos del proyecto
 
-| Herramienta | Version | Uso |
-|---|---|---|
-| Node.js | 20+ | Runtime de build, tests y CI. |
-| npm | 10+ | Gestion de dependencias (sin lockfile commiteado). |
-| Docker + Compose | 24+ / v2 | Desarrollo y preview contenedorizados (ver Dockerfile y compose.yaml en la raiz). |
-| GitHub | Actions + Pages | CI/CD y deploy automatico. |
+| Herramienta      | Version         | Uso                                                                               |
+| ---------------- | --------------- | --------------------------------------------------------------------------------- |
+| Node.js          | 20+             | Runtime de build, tests y CI.                                                     |
+| npm              | 10+             | Gestion de dependencias (sin lockfile commiteado).                                |
+| Docker + Compose | 24+ / v2        | Desarrollo y preview contenedorizados (ver Dockerfile y compose.yaml en la raiz). |
+| GitHub           | Actions + Pages | CI/CD y deploy automatico.                                                        |
 
 ## Estructura
 
@@ -50,25 +50,25 @@ Este directorio centraliza la configuracion del repositorio: automatizacion (CI/
 
 ## Workflows: triggers y condiciones
 
-| Workflow | Disparador | Que hace |
-|---|---|---|
-| `lint` | push/PR a `main`, `develop` | ESLint (con reglas JSDoc) y Prettier check. |
-| `test` | push/PR a `main`, `develop` | `tsc --noEmit` + Jest. |
-| `build` | push/PR a `main`, `develop` | Build de produccion y artifact de `dist/`. |
-| `security` | push/PR a `main`, `develop` | `npm audit`; reporta sin bloquear. |
-| `deploy-main` | push a `main`, manual | Despliega main en `/` (produccion) y republisha develop en `/preview/` para no perderlo. |
-| `deploy-develop` | push a `develop`, manual | Despliega develop en `/preview/` (staging con banner) y republisha main en `/`. |
-| `commitlint` | PR | Valida mensajes Conventional Commits. |
-| `pr-lint` | PR (opened/edited/synchronize) | Valida el titulo del PR. |
-| `auto-pr` | PR (opened/synchronize/reopened) | Genera titulo y descripcion del PR. |
-| `version-bump` | push a `main` | Bump automatico de version segun tipos de commit (feat/fix/breaking). |
-| `validate-kit` | push/PR que toca `.github/**` | Ejecuta `tools/validate-kit.mjs`. |
-| `release` | push a `main` | Semantic release (requiere config; revisar antes de usar). |
+| Workflow         | Disparador                       | Que hace                                                                                 |
+| ---------------- | -------------------------------- | ---------------------------------------------------------------------------------------- |
+| `lint`           | push/PR a `main`, `develop`      | ESLint (con reglas JSDoc) y Prettier check.                                              |
+| `test`           | push/PR a `main`, `develop`      | `tsc --noEmit` + Jest.                                                                   |
+| `build`          | push/PR a `main`, `develop`      | Build de produccion y artifact de `dist/`.                                               |
+| `security`       | push/PR a `main`, `develop`      | `npm audit`; reporta sin bloquear.                                                       |
+| `deploy-main`    | push a `main`, manual            | Despliega main en `/` (produccion) y republisha develop en `/preview/` para no perderlo. |
+| `deploy-develop` | push a `develop`, manual         | Despliega develop en `/preview/` (staging con banner) y republisha main en `/`.          |
+| `commitlint`     | PR                               | Valida mensajes Conventional Commits.                                                    |
+| `pr-lint`        | PR (opened/edited/synchronize)   | Valida el titulo del PR.                                                                 |
+| `auto-pr`        | PR (opened/synchronize/reopened) | Genera titulo y descripcion del PR.                                                      |
+| `version-bump`   | push a `main`                    | Bump automatico de version segun tipos de commit (feat/fix/breaking).                    |
+| `validate-kit`   | push/PR que toca `.github/**`    | Ejecuta `tools/validate-kit.mjs`.                                                        |
+| `release`        | push a `main`                    | Semantic release (requiere config; revisar antes de usar).                               |
 
 ## Secretos requeridos
 
-| Secreto | Usado por | Proposito |
-|---|---|---|
+| Secreto                | Usado por                                      | Proposito                                                                                                              |
+| ---------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `LIBRARY_ACCESS_TOKEN` | build, test, lint, deploy-main, deploy-develop | PAT (fine-grained) con permiso Contents: read sobre `Satoshi-librerias/satoshi-rc-ui` para compilar la libreria en CI. |
 
 ## Despliegues a GitHub Pages
@@ -77,10 +77,10 @@ Pages solo admite un sitio por repositorio: cada deployment reemplaza al anterio
 despliegues sean independientes por rama sin perder contenido, ambos workflows llaman a un
 workflow reutilizado (`pages-reusable.yml`) que construye las DOS ramas y las publica juntas:
 
-| Ruta | Rama | Libreria desde | Rol |
-|---|---|---|---|
-| `/starter-scaffolding-react-web/` | `main` | rama `main` de la libreria | Produccion. |
-| `/starter-scaffolding-react-web/preview/` | `develop` | rama `develop` de la libreria | Staging con banner naranja "develop". |
+| Ruta                   | Rama      | Libreria desde                | Rol                                   |
+| ---------------------- | --------- | ----------------------------- | ------------------------------------- |
+| `/portafolio/`         | `main`    | rama `main` de la libreria    | Produccion.                           |
+| `/portafolio/preview/` | `develop` | rama `develop` de la libreria | Staging con banner naranja "develop". |
 
 - Push a `main` dispara `deploy-main.yml`: build de main (primario) + republish de develop.
 - Push a `develop` dispara `deploy-develop.yml`: build de develop (primario, banner) + republish de main.
@@ -103,11 +103,11 @@ Requisito de configuracion (una sola vez): Settings → Pages → Source: **GitH
 
 La unica skill activa es `ops-lifecycle`; invocala mencionandola por nombre (ej. "usa la skill ops-lifecycle para...") o describiendo la tarea que cubre. El agente la detecta por su `description` en el frontmatter del `SKILL.md`.
 
-| Skill / plantilla | Cuando usarla |
-|---|---|
-| `ops-lifecycle` (activa) | Gobernanza: planes, especificaciones, decisiones (DEC), releases, handoff de sesion |
-| `new-feature` (plantilla) | Instalar como skill al adoptar el flujo de features completas |
-| `new-theme` (plantilla) | Instalar como skill al adoptar el flujo de temas DaisyUI |
+| Skill / plantilla         | Cuando usarla                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------------- |
+| `ops-lifecycle` (activa)  | Gobernanza: planes, especificaciones, decisiones (DEC), releases, handoff de sesion |
+| `new-feature` (plantilla) | Instalar como skill al adoptar el flujo de features completas                       |
+| `new-theme` (plantilla)   | Instalar como skill al adoptar el flujo de temas DaisyUI                            |
 
 Para instalar una plantilla como skill activa: copia `reference/template/SKILL.md` a `.github/skills/new-feature/SKILL.md` (o `SKILL-theme.md` a `.github/skills/new-theme/SKILL.md`) junto con su carpeta de referencia.
 
@@ -115,10 +115,10 @@ Para instalar una plantilla como skill activa: copia `reference/template/SKILL.m
 
 Ejecutalos con el comando `/` del chat (ej. `/quality-check`) o pidiendo al agente que siga el archivo `.md` correspondiente.
 
-| Prompt | Cuando usarlo |
-|---|---|
-| `quality-check` | Antes de abrir PR: pipeline completo local (lint, prettier, tipos, tests, build) con correccion de fallos. |
-| `sync-translations` | Al agregar o modificar claves i18n: sincroniza es/en/fr y detecta claves huerfanas. |
+| Prompt              | Cuando usarlo                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `quality-check`     | Antes de abrir PR: pipeline completo local (lint, prettier, tipos, tests, build) con correccion de fallos. |
+| `sync-translations` | Al agregar o modificar claves i18n: sincroniza es/en/fr y detecta claves huerfanas.                        |
 
 ## Validacion del kit
 

@@ -5,15 +5,14 @@ on:
     branches: [develop]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 jobs:
   pages:
     name: Desplegar develop (preview) + mantener main (produccion)
     uses: ./.github/workflows/pages-reusable.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     with:
       primary_ref: develop
       secondary_ref: main

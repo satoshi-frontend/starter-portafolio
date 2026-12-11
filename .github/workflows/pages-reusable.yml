@@ -90,7 +90,7 @@ jobs:
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
           LIB_PACKAGE_PATH="${LIB_PACKAGE_DIR}/satoshi-rc-ui-${LIB_VERSION}.tgz"
           test -f "$LIB_PACKAGE_PATH"
-          export LIB_PACKAGE_PATH
+          echo "LIB_PACKAGE_PATH=${LIB_PACKAGE_PATH}" >> "$GITHUB_ENV"
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
@@ -102,7 +102,16 @@ jobs:
       - name: Install dependencies (primary)
         run: |
           rm -f package-lock.json
-          npm install --no-package-lock
+          test -f "$LIB_PACKAGE_PATH"
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const dependency = pkg.dependencies['@satoshi/rc-ui'];
+            if (dependency !== 'file:' + process.env.LIB_PACKAGE_PATH) {
+              throw new Error('Unexpected UI dependency: ' + dependency);
+            }
+          "
+          npm install --no-save --no-package-lock "$LIB_PACKAGE_PATH"
 
       - name: Build app (primary, base ${{ inputs.primary_base }})
         run: |
@@ -159,7 +168,7 @@ jobs:
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
           LIB_PACKAGE_PATH="${LIB_PACKAGE_DIR}/satoshi-rc-ui-${LIB_VERSION}.tgz"
           test -f "$LIB_PACKAGE_PATH"
-          export LIB_PACKAGE_PATH
+          echo "LIB_PACKAGE_PATH=${LIB_PACKAGE_PATH}" >> "$GITHUB_ENV"
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
@@ -171,7 +180,16 @@ jobs:
       - name: Install dependencies (secondary)
         run: |
           rm -f package-lock.json
-          npm install --no-package-lock
+          test -f "$LIB_PACKAGE_PATH"
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const dependency = pkg.dependencies['@satoshi/rc-ui'];
+            if (dependency !== 'file:' + process.env.LIB_PACKAGE_PATH) {
+              throw new Error('Unexpected UI dependency: ' + dependency);
+            }
+          "
+          npm install --no-save --no-package-lock "$LIB_PACKAGE_PATH"
 
       - name: Build app (secondary, base ${{ inputs.secondary_base }})
         run: |

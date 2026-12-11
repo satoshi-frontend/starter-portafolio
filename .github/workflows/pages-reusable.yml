@@ -90,6 +90,7 @@ jobs:
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
           LIB_PACKAGE_PATH="${LIB_PACKAGE_DIR}/satoshi-rc-ui-${LIB_VERSION}.tgz"
           test -f "$LIB_PACKAGE_PATH"
+          export LIB_PACKAGE_PATH
           echo "LIB_PACKAGE_PATH=${LIB_PACKAGE_PATH}" >> "$GITHUB_ENV"
           node -e "
             const fs = require('fs');
@@ -168,6 +169,7 @@ jobs:
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
           LIB_PACKAGE_PATH="${LIB_PACKAGE_DIR}/satoshi-rc-ui-${LIB_VERSION}.tgz"
           test -f "$LIB_PACKAGE_PATH"
+          export LIB_PACKAGE_PATH
           echo "LIB_PACKAGE_PATH=${LIB_PACKAGE_PATH}" >> "$GITHUB_ENV"
           node -e "
             const fs = require('fs');

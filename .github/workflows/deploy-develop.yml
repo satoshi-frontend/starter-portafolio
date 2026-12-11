@@ -5,6 +5,11 @@ on:
     branches: [develop]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   pages:
     name: Desplegar develop (preview) + mantener main (produccion)

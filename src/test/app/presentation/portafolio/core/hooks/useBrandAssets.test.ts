@@ -7,13 +7,20 @@ jest.mock("@satoshi/rc-ui", () => ({
   }),
 }));
 
-import { useBrandAssets } from "@/app/presentation/portafolio/core/hooks/useBrandAssets";
+import {
+  resolveBrandAsset,
+  useBrandAssets,
+} from "../../../../../../app/presentation/portafolio/core/hooks/useBrandAssets";
 
 describe("useBrandAssets", () => {
   it("returns the dark brand assets when the active theme is dark", () => {
     const { result } = renderHook(() => useBrandAssets());
 
-    expect(result.current.logo).toBe("/DarkBackgroundLogo.png");
-    expect(result.current.isotype).toBe("/DarkBackgroundIsotype.png");
+    expect(result.current.logo).toBe(
+      resolveBrandAsset("DarkBackgroundLogo.png"),
+    );
+    expect(result.current.isotype).toBe(
+      resolveBrandAsset("DarkBackgroundIsotype.png"),
+    );
   });
 });

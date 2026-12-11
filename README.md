@@ -55,7 +55,7 @@ npm install && npm run build:lib
 npm link
 
 # 2. En el scaffold: enlazar y arrancar
-cd ../../portafolio
+cd ../../starter-portafolio
 npm run ui:link:dev          # npm link satoshi-rc-ui
 npm run dev
 ```

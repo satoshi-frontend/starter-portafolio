@@ -77,10 +77,10 @@ Pages solo admite un sitio por repositorio: cada deployment reemplaza al anterio
 despliegues sean independientes por rama sin perder contenido, ambos workflows llaman a un
 workflow reutilizado (`pages-reusable.yml`) que construye las DOS ramas y las publica juntas:
 
-| Ruta                   | Rama      | Libreria desde                | Rol                                   |
-| ---------------------- | --------- | ----------------------------- | ------------------------------------- |
-| `/portafolio/`         | `main`    | rama `main` de la libreria    | Produccion.                           |
-| `/portafolio/preview/` | `develop` | rama `develop` de la libreria | Staging con banner naranja "develop". |
+| Ruta                           | Rama      | Libreria desde                | Rol                                   |
+| ------------------------------ | --------- | ----------------------------- | ------------------------------------- |
+| `/starter-portafolio/`         | `main`    | rama `main` de la libreria    | Produccion.                           |
+| `/starter-portafolio/preview/` | `develop` | rama `develop` de la libreria | Staging con banner naranja "develop". |
 
 - Push a `main` dispara `deploy-main.yml`: build de main (primario) + republish de develop.
 - Push a `develop` dispara `deploy-develop.yml`: build de develop (primario, banner) + republish de main.

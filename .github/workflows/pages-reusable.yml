@@ -73,7 +73,8 @@ jobs:
       - name: Build library (ref = ${{ inputs.primary_ref }})
         run: |
           set -euo pipefail
-          mkdir -p resource
+          LIB_PACKAGE_DIR="/tmp/satoshi-rc-ui-packages/primary"
+          mkdir -p "$LIB_PACKAGE_DIR"
           (
             cd lib-src
             node -e "
@@ -84,17 +85,19 @@ jobs:
             "
             npm install --legacy-peer-deps
             npm run build:lib
-            npm pack --ignore-scripts --pack-destination ../resource
+            npm pack --ignore-scripts --pack-destination "$LIB_PACKAGE_DIR"
           )
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
-          export LIB_VERSION
+          LIB_PACKAGE_PATH="${LIB_PACKAGE_DIR}/satoshi-rc-ui-${LIB_VERSION}.tgz"
+          test -f "$LIB_PACKAGE_PATH"
+          export LIB_PACKAGE_PATH
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            pkg.dependencies['@satoshi/rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
+            pkg.dependencies['@satoshi/rc-ui'] = 'file:' + process.env.LIB_PACKAGE_PATH;
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           "
-          echo "scaffold usa satoshi-rc-ui@${LIB_VERSION} (file:resource/satoshi-rc-ui-${LIB_VERSION}.tgz)"
+          echo "scaffold usa satoshi-rc-ui@${LIB_VERSION} (${LIB_PACKAGE_PATH})"
 
       - name: Install dependencies (primary)
         run: |
@@ -139,7 +142,8 @@ jobs:
       - name: Build library (ref = ${{ inputs.secondary_ref }})
         run: |
           set -euo pipefail
-          mkdir -p resource
+          LIB_PACKAGE_DIR="/tmp/satoshi-rc-ui-packages/secondary"
+          mkdir -p "$LIB_PACKAGE_DIR"
           (
             cd lib-src
             node -e "
@@ -150,17 +154,19 @@ jobs:
             "
             npm install --legacy-peer-deps
             npm run build:lib
-            npm pack --ignore-scripts --pack-destination ../resource
+            npm pack --ignore-scripts --pack-destination "$LIB_PACKAGE_DIR"
           )
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
-          export LIB_VERSION
+          LIB_PACKAGE_PATH="${LIB_PACKAGE_DIR}/satoshi-rc-ui-${LIB_VERSION}.tgz"
+          test -f "$LIB_PACKAGE_PATH"
+          export LIB_PACKAGE_PATH
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            pkg.dependencies['@satoshi/rc-ui'] = 'file:resource/satoshi-rc-ui-' + process.env.LIB_VERSION + '.tgz';
+            pkg.dependencies['@satoshi/rc-ui'] = 'file:' + process.env.LIB_PACKAGE_PATH;
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           "
-          echo "scaffold usa satoshi-rc-ui@${LIB_VERSION}"
+          echo "scaffold usa satoshi-rc-ui@${LIB_VERSION} (${LIB_PACKAGE_PATH})"
 
       - name: Install dependencies (secondary)
         run: |

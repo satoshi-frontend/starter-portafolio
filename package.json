@@ -64,7 +64,7 @@
     ]
   },
   "dependencies": {
-    "@satoshi/rc-ui": "file:../satoshi-rc-ui/resources/satoshi-rc-ui-1.1.1.tgz",
+    "@satoshi/rc-ui": "file:resource/satoshi-rc-ui-1.0.0.tgz",
     "@tailwindcss/vite": "^4.2.1",
     "i18next": "^25.8.13",
     "react-i18next": "^16.5.4",

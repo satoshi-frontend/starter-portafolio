@@ -25,14 +25,14 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Read version from package.json
         id: version
@@ -64,11 +64,7 @@ jobs:
             RANGE="HEAD"
           fi
 
-          {
-            echo "notes<<EOF"
-            git log ${RANGE} --pretty=format:"- %s (%h)" || true
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+          git log ${RANGE} --pretty=format:"- %s (%h)" > RELEASE_COMMITS.md || true
 
       - name: Create GitHub release
         if: steps.version.outputs.exists == 'false'
@@ -76,14 +72,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}
           VERSION: ${{ steps.version.outputs.version }}
-          NOTES: ${{ steps.notes.outputs.notes }}
         run: |
           set -euo pipefail
 
           {
             echo "## Release ${TAG}"
             echo ""
-            echo "${NOTES:-- Sin cambios registrados.}"
+            if [ -s RELEASE_COMMITS.md ]; then
+              cat RELEASE_COMMITS.md
+            else
+              echo "Sin cambios registrados."
+            fi
           } > RELEASE_NOTES.md
 
           gh release create "${TAG}" \
@@ -91,5 +90,5 @@ jobs:
             --title "${TAG}" \
             --notes-file RELEASE_NOTES.md
 
-          rm RELEASE_NOTES.md
+          rm RELEASE_COMMITS.md RELEASE_NOTES.md
           echo "Release ${TAG} creado (version ${VERSION} del package.json)."

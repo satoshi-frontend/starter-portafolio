@@ -1,4 +1,4 @@
-# Project Guidelines — portafolio
+# Project Guidelines — starter-portafolio
 
 Scaffold de React + TypeScript + Vite 7 como vitrina de la librería `satoshi-rc-ui` (instalada localmente desde `resource/satoshi-rc-ui-1.1.1.tgz`). El agente **NUNCA** ejecuta comandos que modifiquen el historial o el remoto.
 

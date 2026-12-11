@@ -1,5 +1,10 @@
 import { useTheme } from "@satoshi/rc-ui";
 
+const BASE_URL =
+  typeof document === "undefined"
+    ? "/"
+    : document.baseURI.replace(/[^/]*$/, "");
+
 /**
  * @description Define los recursos de marca segun el tema activo.
  * @author Steveen Cues
@@ -11,18 +16,29 @@ interface BrandAssets {
 }
 
 /**
+ * @description Resuelve una ruta publica usando el base path de Vite.
+ * @param assetName Nombre del archivo publico.
+ * @returns Ruta compatible con el base path desplegado.
+ * @author Steveen Cues
+ * @version 1.0.0
+ */
+export function resolveBrandAsset(assetName: string): string {
+  return `${BASE_URL}${assetName}`;
+}
+
+/**
  * @description Define los recursos de marca por familia de tema.
  * @author Steveen Cues
  * @version 1.0.0
  */
 const BRAND_ASSETS: Record<"light" | "dark", BrandAssets> = {
   light: {
-    logo: "/LightBackgroundLogo.png",
-    isotype: "/LightBackgroundIsotype.png",
+    logo: resolveBrandAsset("LightBackgroundLogo.png"),
+    isotype: resolveBrandAsset("LightBackgroundIsotype.png"),
   },
   dark: {
-    logo: "/DarkBackgroundLogo.png",
-    isotype: "/DarkBackgroundIsotype.png",
+    logo: resolveBrandAsset("DarkBackgroundLogo.png"),
+    isotype: resolveBrandAsset("DarkBackgroundIsotype.png"),
   },
 };
 

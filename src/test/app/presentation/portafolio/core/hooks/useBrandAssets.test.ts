@@ -7,20 +7,23 @@ jest.mock("@satoshi/rc-ui", () => ({
   }),
 }));
 
-import {
-  resolveBrandAsset,
-  useBrandAssets,
-} from "../../../../../../app/presentation/portafolio/core/hooks/useBrandAssets";
+import { useBrandAssets } from "../../../../../../app/presentation/portafolio/core/hooks/useBrandAssets";
 
 describe("useBrandAssets", () => {
   it("returns the dark brand assets when the active theme is dark", () => {
+    const base = document.createElement("base");
+    base.href = "https://satoshi-frontend.github.io/starter-portafolio/";
+    document.head.append(base);
+
     const { result } = renderHook(() => useBrandAssets());
 
     expect(result.current.logo).toBe(
-      resolveBrandAsset("DarkBackgroundLogo.png"),
+      "/starter-portafolio/DarkBackgroundLogo.png",
     );
     expect(result.current.isotype).toBe(
-      resolveBrandAsset("DarkBackgroundIsotype.png"),
+      "/starter-portafolio/DarkBackgroundIsotype.png",
     );
+
+    base.remove();
   });
 });

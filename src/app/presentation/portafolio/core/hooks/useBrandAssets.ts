@@ -1,10 +1,5 @@
 import { useTheme } from "@satoshi/rc-ui";
 
-const BASE_URL =
-  typeof document === "undefined"
-    ? "/"
-    : document.baseURI.replace(/[^/]*$/, "");
-
 /**
  * @description Define los recursos de marca segun el tema activo.
  * @author Steveen Cues
@@ -18,12 +13,16 @@ interface BrandAssets {
 /**
  * @description Resuelve una ruta publica usando el base path de Vite.
  * @param assetName Nombre del archivo publico.
+ * @param baseUrl Base URL activa del documento.
  * @returns Ruta compatible con el base path desplegado.
  * @author Steveen Cues
  * @version 1.0.0
  */
-export function resolveBrandAsset(assetName: string): string {
-  return `${BASE_URL}${assetName}`;
+export function resolveBrandAsset(
+  assetName: string,
+  baseUrl: string = document.baseURI,
+): string {
+  return new URL(assetName, baseUrl).pathname;
 }
 
 /**
@@ -31,14 +30,14 @@ export function resolveBrandAsset(assetName: string): string {
  * @author Steveen Cues
  * @version 1.0.0
  */
-const BRAND_ASSETS: Record<"light" | "dark", BrandAssets> = {
+const BRAND_ASSET_NAMES: Record<"light" | "dark", BrandAssets> = {
   light: {
-    logo: resolveBrandAsset("LightBackgroundLogo.png"),
-    isotype: resolveBrandAsset("LightBackgroundIsotype.png"),
+    logo: "LightBackgroundLogo.png",
+    isotype: "LightBackgroundIsotype.png",
   },
   dark: {
-    logo: resolveBrandAsset("DarkBackgroundLogo.png"),
-    isotype: resolveBrandAsset("DarkBackgroundIsotype.png"),
+    logo: "DarkBackgroundLogo.png",
+    isotype: "DarkBackgroundIsotype.png",
   },
 };
 
@@ -57,10 +56,14 @@ const DARK_THEMES: readonly string[] = ["dark", "semi-dark", "magenta"];
  */
 export function useBrandAssets(): BrandAssets {
   const { theme } = useTheme();
+  const assetNames = DARK_THEMES.includes(theme.name)
+    ? BRAND_ASSET_NAMES.dark
+    : BRAND_ASSET_NAMES.light;
 
-  return DARK_THEMES.includes(theme.name)
-    ? BRAND_ASSETS.dark
-    : BRAND_ASSETS.light;
+  return {
+    logo: resolveBrandAsset(assetNames.logo),
+    isotype: resolveBrandAsset(assetNames.isotype),
+  };
 }
 
 export default useBrandAssets;

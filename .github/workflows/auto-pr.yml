@@ -144,7 +144,7 @@ jobs:
             // Sección de despliegue: solo si ya existe un run completado.
             const baseRef = prData.base.ref;
             const pagesUrl =
-              "https://satoshi-frontend.github.io/starter-scaffolding-react-web/";
+              "https://satoshi-frontend.github.io/portafolio/";
             const deployLink =
               baseRef === "main"
                 ? pagesUrl

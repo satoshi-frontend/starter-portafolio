@@ -16,8 +16,8 @@ jobs:
     with:
       primary_ref: main
       secondary_ref: develop
-      primary_base: /starter-scaffolding-react-web/
-      secondary_base: /starter-scaffolding-react-web/preview/
+      primary_base: /portafolio/
+      secondary_base: /portafolio/preview/
       primary_slot: .
       secondary_slot: preview
     secrets: inherit

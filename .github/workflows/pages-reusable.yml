@@ -110,7 +110,10 @@ jobs:
           npm install --no-package-lock
 
       - name: Build app (primary, base ${{ inputs.primary_base }})
-        run: npm run build -- --base=${{ inputs.primary_base }}
+        run: |
+          npm run type-check
+          npx vite build --base=${{ inputs.primary_base }}
+          grep -Fq "${{ inputs.primary_base }}assets/" dist/index.html
 
       - name: Add banner (primary)
         if: ${{ inputs.banner != '' }}
@@ -124,6 +127,7 @@ jobs:
           mkdir -p /tmp/site
           mkdir -p "/tmp/site/${{ inputs.primary_slot }}"
           cp -r dist/. "/tmp/site/${{ inputs.primary_slot }}/"
+          test -f "/tmp/site/${{ inputs.primary_slot }}/index.html"
 
       # ---------- Build secundario (rama estable complementaria) ----------
       - name: Checkout secondary (${{ inputs.secondary_ref }})
@@ -178,14 +182,25 @@ jobs:
           npm install --no-package-lock
 
       - name: Build app (secondary, base ${{ inputs.secondary_base }})
-        run: npm run build -- --base=${{ inputs.secondary_base }}
+        run: |
+          npm run type-check
+          npx vite build --base=${{ inputs.secondary_base }}
+          grep -Fq "${{ inputs.secondary_base }}assets/" dist/index.html
 
       - name: Stash secondary build
         run: |
           mkdir -p "/tmp/site/${{ inputs.secondary_slot }}"
           cp -r dist/. "/tmp/site/${{ inputs.secondary_slot }}/"
+          test -f "/tmp/site/${{ inputs.secondary_slot }}/index.html"
 
       # ---------- Publicación ----------
+      - name: Verify Pages content
+        run: |
+          test -f /tmp/site/index.html
+          test -f /tmp/site/preview/index.html
+          printf 'Pages root: '; wc -c < /tmp/site/index.html
+          printf 'Pages preview: '; wc -c < /tmp/site/preview/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

@@ -30,9 +30,8 @@ jobs:
 
       - name: Stub local library package
         run: |
-          # El package.json declara la dependencia file:resource/satoshi-rc-ui-*.tgz.
-          # Este workflow no usa la librería, así que se genera un stub mínimo
-          # para que npm install no falle con ENOENT.
+          # Este workflow no usa la libreria; el stub conserva el nombre npm
+          # real y permite resolver el grafo sin descargar el repositorio.
           mkdir -p resource/stub/package
           node -e "
             const fs = require('fs');
@@ -43,9 +42,17 @@ jobs:
           "
           tar czf resource/satoshi-rc-ui-1.0.0.tgz -C resource/stub package
           rm -rf resource/stub
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            pkg.dependencies['@satoshi/rc-ui'] = 'file:resource/satoshi-rc-ui-1.0.0.tgz';
+            fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+          "
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          rm -f package-lock.json
+          npm install --no-package-lock
 
       - name: Audit NPM packages
         id: audit

@@ -62,25 +62,18 @@ jobs:
         with:
           node-version: 20
 
+      - name: Checkout library (ref = ${{ inputs.primary_ref }})
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.LIB_REPO }}
+          ref: ${{ inputs.primary_ref }}
+          token: ${{ secrets.LIBRARY_ACCESS_TOKEN || github.token }}
+          path: lib-src
+
       - name: Build library (ref = ${{ inputs.primary_ref }})
-        env:
-          GH_TOKEN: ${{ secrets.LIBRARY_ACCESS_TOKEN }}
-          LIB_REF: ${{ inputs.primary_ref }}
         run: |
-          # Descarga y compila la librería desde la ref dada y deja el
-          # tarball en resource/ listo para npm install del scaffold.
           set -euo pipefail
-          rm -rf lib-src
           mkdir -p resource
-          if ! curl -sfL \
-            -H "Authorization: ******" \
-            -H "Accept: application/vnd.github+json" \
-            -o resource/source.tgz \
-            "https://api.github.com/repos/${LIB_REPO}/tarball/${LIB_REF}"; then
-            echo "::error::No se pudo descargar ${LIB_REPO}@${LIB_REF}. Verifica el secreto LIBRARY_ACCESS_TOKEN (Contents: read)."
-            exit 1
-          fi
-          tar xzf resource/source.tgz -C lib-src --strip-components=1
           (
             cd lib-src
             node -e "
@@ -93,7 +86,6 @@ jobs:
             npm run build:lib
             npm pack --ignore-scripts --pack-destination ../resource
           )
-          rm resource/source.tgz
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
           export LIB_VERSION
           node -e "
@@ -136,23 +128,18 @@ jobs:
           ref: ${{ inputs.secondary_ref }}
           clean: true
 
+      - name: Checkout library (ref = ${{ inputs.secondary_ref }})
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.LIB_REPO }}
+          ref: ${{ inputs.secondary_ref }}
+          token: ${{ secrets.LIBRARY_ACCESS_TOKEN || github.token }}
+          path: lib-src
+
       - name: Build library (ref = ${{ inputs.secondary_ref }})
-        env:
-          GH_TOKEN: ${{ secrets.LIBRARY_ACCESS_TOKEN }}
-          LIB_REF: ${{ inputs.secondary_ref }}
         run: |
           set -euo pipefail
-          rm -rf lib-src
           mkdir -p resource
-          if ! curl -sfL \
-            -H "Authorization: ******" \
-            -H "Accept: application/vnd.github+json" \
-            -o resource/source.tgz \
-            "https://api.github.com/repos/${LIB_REPO}/tarball/${LIB_REF}"; then
-            echo "::error::No se pudo descargar ${LIB_REPO}@${LIB_REF}."
-            exit 1
-          fi
-          tar xzf resource/source.tgz -C lib-src --strip-components=1
           (
             cd lib-src
             node -e "
@@ -165,7 +152,6 @@ jobs:
             npm run build:lib
             npm pack --ignore-scripts --pack-destination ../resource
           )
-          rm resource/source.tgz
           LIB_VERSION=$(node -p "require('./lib-src/package.json').version")
           export LIB_VERSION
           node -e "
